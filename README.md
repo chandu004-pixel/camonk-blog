@@ -1,22 +1,22 @@
 # 🏦 CA Monk - Modern Blog Application
 
-A premium, high-performance blog platform built for **CA Monk** to provide a seamless reading and authoring experience for Chartered Accountancy professionals. This application demonstrates a modern React architecture with robust state management, premium aesthetics, and full CRUD functionality.
+A premium, high-performance blog platform built for **CA Monk** to provide a seamless reading and authoring experience for Chartered Accountancy professionals. This application demonstrates a modern MERN architecture with JWT authentication, premium glassmorphism aesthetics, and full CRUD functionality.
 
 ---
 
 ## 🚀 Key Features
 
 ### 💎 Premium User Experience
-*   **Two-Panel Dynamic Layout**: Optimized for desktop and tablet, featuring a persistable scrollable blog list and a rich-content detail view.
-*   **Modern UI (Glassmorphism)**: Developed using **Tailwind CSS** and **shadcn/ui**, featuring translucent surfaces, high contrast, and a refined "Slate" color palette.
-*   **Micro-Animations**: Smooth hover transitions, interactive card lifts, and ripple effects for a premium feel.
-*   **Loading Intelligence**: Integrated **Skeleton loaders** and **Toasts** for real-time user feedback during data fetching and mutations.
+*   **Glassmorphism UI**: Developed using **Tailwind CSS** and **shadcn/ui**, featuring translucent surfaces, backdrop blurs, and a refined Teal/Amber palette.
+*   **Rich Text Authoring**: Integrated **Quill** editor for creating professionally formatted articles.
+*   **Dark Mode**: Native dark/light mode support with persistent user preference.
+*   **Two-Panel Dynamic Layout**: Optimized for desktop and mobile, with fluid transitions and responsive master-detail view.
 
 ### ⚙️ Technical Core
-*   **Server State Management**: Powered by **TanStack Query** for efficient caching, background synchronization, and automatic cache invalidation (after POST operations).
-*   **Responsive Design**: Fully adaptable grid system ensuring accessibility across all devices.
-*   **Rich Detail View**: Dynamic blog selection using URL parameters (React Router) to allow per-blog deep linking.
-*   **Authoring Suite**: A sleek modal-based form system to create new articles with real-time state feedback.
+*   **Full Auth System**: Secure User Registration and Login using **JWT** and **Bcrypt**.
+*   **Server State Management**: Powered by **TanStack Query (v5)** for efficient caching and optimistic updates.
+*   **MERN Stack**: Robust Node.js/Express backend with MongoDB Atlas database.
+*   **Search & SEO**: Server-side full-text search and SEO-friendly article views.
 
 ---
 
@@ -24,12 +24,11 @@ A premium, high-performance blog platform built for **CA Monk** to provide a sea
 
 | Layer | Technologies |
 |---|---|
-| **Frontend** | React 18, Vite, TypeScript |
-| **State Management** | TanStack Query (v5) |
-| **Styling** | Tailwind CSS 3.4, shadcn/ui |
-| **Routing** | React Router Dom v7 |
-| **API Client** | Axios |
-| **Backend** | JSON Server (Mock REST API) |
+| **Frontend** | React 18, Vite, TypeScript, TanStack Query, React Router |
+| **Styling** | Tailwind CSS 3.4, shadcn/ui, Lucid Icons |
+| **Editor** | React Quill (Rich Text Editor) |
+| **Backend** | Node.js, Express, JWT, Bcrypt |
+| **Database** | MongoDB Atlas |
 
 ---
 
@@ -37,68 +36,53 @@ A premium, high-performance blog platform built for **CA Monk** to provide a sea
 
 ### 1. Prerequisites
 - **Node.js** (v18 or higher)
-- **npm** or **yarn**
+- **MongoDB** (Local or Atlas URI)
 
-### 2. Installation
+### 2. Backend Setup
 ```bash
-# Clone the repository
-git clone https://github.com/chandu004-pixel/camonk-blog.git
-cd camonk-blog
-
-# Install dependencies
+cd backend
 npm install
+# Update .env with your MONGO_URI and JWT_SECRET
+node seeder -i  # Seed initial data from db.json
+npm start
 ```
+*Backend will run at `http://localhost:6500`*
 
-### 3. Running the Application
-You will need two terminal windows:
-
-**Terminal 1 (Backend API):**
+### 3. Frontend Setup
 ```bash
-npm run server
-```
-*API will be available at `http://localhost:3001`*
-
-**Terminal 2 (Frontend App):**
-```bash
+# In the root directory
+npm install
 npm run dev
 ```
-*App will be available at `http://localhost:5173`*
+*Frontend will run at `http://localhost:5173`*
 
 ---
 
 ## 📂 Project Structure
 
 ```text
-src/
-├── api/             # API service layer (Axios + Endpoint definitions)
-├── components/      # UI Components (BlogCard, BlogList, DetailView)
-│   └── ui/          # shadcn/ui atomic components
-├── hooks/           # Custom React hooks (including shadcn/ui hooks)
-├── lib/             # Utility functions (cn helper)
-├── types/           # TypeScript interfaces and types
-├── App.tsx          # Main Layout and Routing logic
-└── main.tsx         # App entry point with Providers
+├── backend/            # Express Server
+│   ├── config/         # DB Connection
+│   ├── controllers/    # API Logic
+│   ├── models/         # Mongoose Schemas
+│   └── routes/         # Endpoint Definitions
+├── src/                # React Frontend
+│   ├── api/            # API service layer (Axios)
+│   ├── components/     # UI Components (BlogCard, Auth, Editor)
+│   ├── types/          # TypeScript definitions
+│   └── App.tsx         # Main Layout & Auth Logic
+└── db.json             # Original mock data (used for seeding)
 ```
 
 ---
 
-## 📡 API Endpoints Implemented
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/blogs` | Fetches all blogs and caches them via TanStack Query. |
-| `GET` | `/blogs/:id` | Fetches single blog details on demand. |
-| `POST` | `/blogs` | Persists a new blog and invalidates the list cache. |
-
----
-
-## ✅ Deliverables Completed
-- [x] Correct implementation of TanStack Query hooks for Fetching & Mutations.
-- [x] Full integration of Tailwind CSS and custom shadcn/ui themes.
-- [x] Responsive two-pane dashboard layout.
-- [x] Professional project organization and TypeScript typing.
-- [x] Loading/Error states and User Notifications (Toast).
+## ✅ Requirements Fulfilled
+- [x] **Functionality**: Full CRUD + Auth + Search.
+- [x] **Backend**: Express + MongoDB + JWT.
+- [x] **UI/UX**: Premium Glassmorphism + Micro-animations + Dark Mode.
+- [x] **Rich Text**: Integrated professional WYSIWYG editor.
+- [x] **Responsiveness**: Mobile-first design with master-detail pattern.
 
 ---
 
-Developed with ❤️ as part of the CA Monk Frontend Interview.
+Developed with ❤️ for the CA Monk Engineering Team.

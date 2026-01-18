@@ -1,4 +1,4 @@
-import { Blog } from "@/types/blog";
+import type { Blog } from "@/types/blog";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
@@ -12,8 +12,8 @@ export function BlogCard({ blog, isSelected, onClick }: BlogCardProps) {
     return (
         <Card
             className={cn(
-                "cursor-pointer transition-all hover:bg-accent/50 mb-4",
-                isSelected && "border-primary bg-accent"
+                "cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1 mb-4 border-white/10 overflow-hidden",
+                isSelected ? "border-primary bg-primary/10 shadow-lg ring-1 ring-primary/20" : "glass bg-card/50 hover:bg-card/80"
             )}
             onClick={onClick}
         >

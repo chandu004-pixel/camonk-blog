@@ -9,6 +9,8 @@ import { Label } from "@/components/ui/label";
 import { Plus } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import type { CreateBlogInput } from "@/types/blog";
+import ReactQuill from 'react-quill-new';
+import 'react-quill-new/dist/quill.snow.css';
 
 export function CreateBlogModal() {
     const [open, setOpen] = useState(false);
@@ -46,7 +48,21 @@ export function CreateBlogModal() {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+        // Basic validation for content
+        if (!formData.content || formData.content === "<p><br></p>") {
+            toast({ title: "Error", description: "Content cannot be empty", variant: "destructive" });
+            return;
+        }
         mutation.mutate(formData);
+    };
+
+    const modules = {
+        toolbar: [
+            [{ 'header': [1, 2, false] }],
+            ['bold', 'italic', 'underline', 'strike', 'blockquote'],
+            [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+            ['link', 'clean']
+        ],
     };
 
     return (
@@ -56,7 +72,7 @@ export function CreateBlogModal() {
                     <Plus className="w-4 h-4" /> Create New Blog
                 </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[525px]">
+            <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                     <DialogTitle>Create New Blog Post</DialogTitle>
                 </DialogHeader>
@@ -89,16 +105,18 @@ export function CreateBlogModal() {
                         />
                     </div>
                     <div className="space-y-2">
-                        <Label htmlFor="content">Full Content</Label>
-                        <Textarea
-                            id="content"
-                            required
-                            className="min-h-[150px]"
-                            value={formData.content}
-                            onChange={e => setFormData(prev => ({ ...prev, content: e.target.value }))}
-                        />
+                        <Label>Full Content</Label>
+                        <div className="h-[250px] mb-12">
+                            <ReactQuill
+                                theme="snow"
+                                value={formData.content}
+                                onChange={content => setFormData(prev => ({ ...prev, content }))}
+                                modules={modules}
+                                className="h-full"
+                            />
+                        </div>
                     </div>
-                    <div className="pt-4">
+                    <div className="pt-8">
                         <Button type="submit" className="w-full" disabled={mutation.isPending}>
                             {mutation.isPending ? "Creating..." : "Post Blog"}
                         </Button>
